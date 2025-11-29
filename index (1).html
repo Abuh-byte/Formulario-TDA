@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Recrutamento TDA - Envio Automático</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(135deg, #0d0d0d 40%, #1a1a1a 100%);
+        color: #e6e6e6;
+        padding: 0;
+        margin: 0;
+    }
+    .container {
+        max-width: 850px;
+        margin: auto;
+        padding: 25px;
+        background: rgba(20, 20, 20, 0.95);
+        border: 2px solid #b40101;
+        border-radius: 12px;
+        margin-top: 30px;
+        box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+    }
+    h1, h2 { text-align: center; color: #ff0000; }
+    label { display: block; margin-top: 15px; font-weight: bold; }
+    input, textarea {
+        width: 100%; padding: 10px; border-radius: 6px;
+        border: 1px solid #444; background: #1a1a1a;
+        color: white; font-size: 15px;
+    }
+    textarea { resize: vertical; height: 120px; }
+    button {
+        background: #b40101; color: white; padding: 12px;
+        border: none; border-radius: 8px; font-size: 16px;
+        cursor: pointer; width: 100%; margin-top: 20px;
+        transition: 0.3s; font-weight: bold;
+    }
+    button:hover { background: #ff0000; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>RECRUTAMENTO TDA</h1>
+    <h2>Tropa da Alemanha</h2>
+
+    <form id="recrutamentoForm">
+        <label>Nick do Discord:</label>
+        <input type="text" name="nickDiscord" required>
+
+        <label>Qual sua idade?</label>
+        <input type="number" name="idade" min="13" required>
+
+        <label>Por que deveríamos te aceitar?</label>
+        <textarea name="motivo" required></textarea>
+
+        <label>Diga 5 regras RP e exemplos:</label>
+        <textarea name="regrasRP" required></textarea>
+
+        <label>Diga 4 regras da facção:</label>
+        <textarea name="regrasFac"></textarea>
+
+        <label>Diga 5 safe zones:</label>
+        <textarea name="safezones" required></textarea>
+
+        <label>Cite 3 regras da cidade:</label>
+        <textarea name="regrasCidade" required></textarea>
+
+        <label>Cite 5 regras do Discord:</label>
+        <textarea name="regrasDiscord" required></textarea>
+
+        <button type="submit">ENVIAR</button>
+    </form>
+</div>
+
+
+<script>
+document.getElementById("recrutamentoForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const webhookURL = "https://discord.com/api/webhooks/1444124394397110437/mCGPxci9KDW1VSezTuFANMWagWC7DkNtMJA_qo5tBk1DjPuPLA_vUzMNxbj3jVAl8Y6t"; // <<<<< COLE AQUI O SEU!!!
+
+    const formData = new FormData(this);
+    let content = "**📩 NOVO RECRUTAMENTO TDA RECEBIDO**\n\n";
+    
+    formData.forEach((value, key) => {
+        content += `**${key}:** ${value}\n`;
+    });
+
+    const payload = {
+        content: "<@1269708805546180729>",
+        embeds: [
+            {
+                title: "📥 NOVO RECRUTAMENTO - TDA",
+                description: content,
+                color: 16711680 // vermelho militar
+            }
+        ]
+    };
+
+    await fetch(webhookURL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    });
+
+    alert("Recrutamento enviado com sucesso! Aguarde avaliação.");
+    this.reset();
+});
+</script>
+
+</body>
+</html>
